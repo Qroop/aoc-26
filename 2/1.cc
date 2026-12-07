@@ -7,23 +7,24 @@
 using namespace std;
 
 string get_program(char instruction) {
-	string program{};
+	string program{"r"};
 	switch (instruction) {
 	case '1':
-		program = "roygbv";
+		program += "roygbv";
 		break;
 	case '2':
-		program = "vbgyor";
+		program += "vbgyor";
 		break;
 	case '3':
-		program = "vvvvvv";
+		program += "vvvvvv";
 		break;
 	case '4':
-		program = "obbvb";
+		program += "obbvb";
 		break;
 	case '5':
 		ifstream file{"2/input.txt"};
 		getline(file, program);
+		program = "r" + program;
 		break;
 	}
 
@@ -59,7 +60,7 @@ map<string, size_t> setup_distances(const string &pattern) {
 
 int walk(map<string, size_t> &distances, const string &input_instruction) {
 	int distance{0};
-	const string instruction{"r" + input_instruction};
+	const string instruction{input_instruction};
 
 	for (int i{0}; i < instruction.length() - 1; i++) {
 		string key{instruction[i], instruction[i + 1]};
