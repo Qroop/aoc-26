@@ -116,4 +116,47 @@ public class Day03Tests
 	{
 		Assert.Equal(expected, Day03Solution.CountSquares(grid));
 	}
+
+	[Fact]
+	public void CountSquares_RectangleIsNotASquare()
+	{
+		const string grid = """
+			#...#
+			.....
+			#...#
+			""";
+
+		Assert.Equal(0, Day03Solution.CountSquares(grid));
+	}
+
+	[Fact]
+	public void CountSquares_DiamondIsNotASquare()
+	{
+		const string grid = """
+			..#..
+			.....
+			#...#
+			.....
+			..#..
+			""";
+
+		Assert.Equal(0, Day03Solution.CountSquares(grid));
+	}
+
+	[Fact]
+	public void CountSquares_SquareSharingCornersWithRectangle_CountsOnlyTheSquare()
+	{
+		// Rows 0 and 4 form a 4x4 square; rows 4 and 6 (and 0 and 6) only form rectangles.
+		const string grid = """
+			#...#
+			.....
+			.....
+			.....
+			#...#
+			.....
+			#...#
+			""";
+
+		Assert.Equal(1, Day03Solution.CountSquares(grid));
+	}
 }
