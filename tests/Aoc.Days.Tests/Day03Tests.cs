@@ -159,4 +159,24 @@ public class Day03Tests
 
 		Assert.Equal(1, Day03Solution.CountSquares(grid));
 	}
+
+	[Fact]
+	public void ParseGrid_MapsTreesToTrue()
+	{
+		bool[,] expected =
+		{
+			{ true, false },
+			{ false, true },
+		};
+
+		Assert.Equal(expected, Day03Solution.ParseGrid("#.\n.#"));
+	}
+
+	[Fact]
+	public void ParseGrid_HandlesWindowsLineEndings()
+	{
+		Assert.Equal(
+			Day03Solution.ParseGrid("#.\n.#"),
+			Day03Solution.ParseGrid("#.\r\n.#\r\n"));
+	}
 }
