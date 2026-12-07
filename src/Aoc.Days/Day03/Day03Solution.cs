@@ -4,7 +4,59 @@ public static class Day03Solution
 {
 	private const char Tree = '#';
 
-	public static int CountSquares(string grid) => throw new NotImplementedException();
+	public static int CountSquares(string puzzleText)
+	{
+		bool[,] grid = ParseGrid(puzzleText);
+		int count = 0;
+
+		for (int row = 0; row < grid.GetLength(0); row++)
+		{
+			for (int col = 0; col < grid.GetLength(1); col++)
+			{
+				if (grid[row, col])
+				{
+					count += CountSquaresFrom(grid, row, col);
+				}
+			}
+		}
+
+		return count;
+	}
+
+	/// <summary>
+	/// Counts the squares whose top-left corner is the tree at (row, col).
+	/// Only looks right along the row, so each square is found exactly once.
+	/// </summary>
+	private static int CountSquaresFrom(bool[,] grid, int row, int col)
+	{
+		int count = 0;
+
+		for (int rightCol = col + 1; rightCol < grid.GetLength(1); rightCol++)
+		{
+			if (grid[row, rightCol] && IsSquare(grid, row, col, rightCol - col))
+			{
+				count++;
+			}
+		}
+
+		return count;
+	}
+
+	/// <summary>
+	/// Given trees at the top corners (row, col) and (row, col + side),
+	/// checks whether the matching bottom corners exist and are trees.
+	/// </summary>
+	private static bool IsSquare(bool[,] grid, int row, int col, int side)
+	{
+		int bottomRow = row + side;
+
+		if (bottomRow >= grid.GetLength(0))
+		{
+			return false;
+		}
+
+		return grid[bottomRow, col] && grid[bottomRow, col + side];
+	}
 
 	/// <summary>
 	/// Turns the puzzle text into a rectangular grid where <c>true</c> marks a tree.
@@ -18,7 +70,6 @@ public static class Day03Solution
 
 		if (lines.Length == 0)
 		{
-
 			return new bool[0, 0];
 		}
 
