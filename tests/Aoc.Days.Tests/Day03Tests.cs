@@ -4,30 +4,33 @@ namespace Aoc.Days.Tests;
 
 public class Day03Tests
 {
-    [Fact]
-    public void CountSquares_FourCornersOfFiveByFiveGrid_IsOneSquare()
+    public static TheoryData<string, int> Grids => new()
     {
-        const string grid = """
+        {
+            """
             #...#
             .....
             .....
             .....
             #...#
-            """;
+            """,
+            1
+        },
+        {
+            """
+            #..#
+            .##.
+            .##.
+            #..#
+            """,
+            2
+        },
+    };
 
-        Assert.Equal(1, Day03Solution.CountSquares(grid));
-    }
-
-    [Fact]
-    public void CountSquares_OuterAndInnerSquare_IsTwoSquares()
+    [Theory]
+    [MemberData(nameof(Grids))]
+    public void CountSquares_ReturnsExpectedCount(string grid, int expected)
     {
-        const string grid = """
-            #..#
-            .##.
-            .##.
-            #..#
-            """;
-
-        Assert.Equal(2, Day03Solution.CountSquares(grid));
+        Assert.Equal(expected, Day03Solution.CountSquares(grid));
     }
 }
