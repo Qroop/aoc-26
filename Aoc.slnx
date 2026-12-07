@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Aoc.Core/Aoc.Core.csproj" />
+    <Project Path="src/Aoc.Days/Aoc.Days.csproj" />
+    <Project Path="src/Aoc.Runner/Aoc.Runner.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Aoc.Days.Tests/Aoc.Days.Tests.csproj" />
+  </Folder>
+</Solution>
