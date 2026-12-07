@@ -161,6 +161,19 @@ public class Day03Tests
 	}
 
 	[Fact]
+	public void SolvePart1_ReturnsSquareCount()
+	{
+		const string grid = """
+			#..#
+			.##.
+			.##.
+			#..#
+			""";
+
+		Assert.Equal(2, new Day03Solution().SolvePart1(grid));
+	}
+
+	[Fact]
 	public void ParseGrid_MapsTreesToTrue()
 	{
 		bool[,] expected =

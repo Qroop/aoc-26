@@ -1,8 +1,16 @@
+using Aoc.Core;
+
 namespace Aoc.Days.Day03;
 
-public static class Day03Solution
+public class Day03Solution : ISolution
 {
 	private const char Tree = '#';
+
+	public int Day => 3;
+
+	public long SolvePart1(string puzzleText) => CountSquares(puzzleText);
+
+	public long SolvePart2(string puzzleText) => throw new NotImplementedException();
 
 	public static int CountSquares(string puzzleText)
 	{
