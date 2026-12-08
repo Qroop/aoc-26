@@ -12,6 +12,7 @@ Each day is solved in one of three modes, so the approaches can be compared:
 | 1   | C++      | Manual |       |
 | 2   | C++      | Manual | Part 2 not solved |
 | 3   | C#       | Claude Code |  |
+| 4   | C#       | OpenSpec |  |
 
 ## Running
 

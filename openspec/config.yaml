@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  Advent of Code solutions in C#/.NET 10. The goal is learning C#, SOLID and
+  agentic development, so designs should explain trade-offs and name the SOLID
+  principle involved, without over-engineering a small puzzle.
+  Each day's solution implements Aoc.Core.ISolution and is pure: it takes the
+  puzzle text as a string and returns the answer. No file I/O inside a solution.
+  Parsing is kept separate from solving.
+  Work is test-first: each part starts with an xUnit test (in DayNNTests) built
+  from the puzzle's example, then is implemented until the test passes.
+  Never copy puzzle text or puzzle inputs into specs, tests or code. Paraphrase
+  the puzzle and its examples in our own words.
+  Each puzzle part (Part 1, Part 2) is its own change.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
